@@ -1,0 +1,171 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    color: #172033;
+    background: #f5f7fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header,
+main {
+    width: min(100% - 2rem, 70rem);
+    margin-inline: auto;
+}
+
+header {
+    padding-block: 1.5rem 1rem;
+}
+
+main {
+    padding-block: 1rem 3rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+nav a {
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.45rem;
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.45rem;
+    background: #172033;
+    color: #fff;
+    font-weight: 700;
+    transform: translateY(-160%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+section,
+form {
+    margin-block: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid #dbe3ef;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-block: 1rem;
+}
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 1rem;
+    border-radius: 0.5rem;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.data-table caption {
+    padding: 0.65rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.7rem;
+    border: 1px solid #94a3b8;
+    text-align: left;
+}
+
+.data-table thead {
+    background: #e2e8f0;
+}
+
+fieldset {
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: min(100%, 32rem);
+    padding: 0.65rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+button {
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #1d4ed8;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 35rem) {
+    header,
+    main {
+        width: min(100% - 1rem, 70rem);
+    }
+
+    nav {
+        display: grid;
+    }
+
+    section,
+    form {
+        padding: 1rem;
+    }
+}

@@ -36,6 +36,20 @@ test('practice pages expose one main landmark and a primary heading', () => {
   }
 });
 
+test('practice pages share responsive styles and keyboard skip navigation', () => {
+  for (const file of ['first.html', 'sec.html', 'table.html', 'assegment.html']) {
+    const html = readHtml(file);
+    assert.match(html, /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']styles\.css["']/i);
+    assert.match(html, /<a\b[^>]*\bclass=["']skip-link["'][^>]*\bhref=["']#main-content["']/i);
+    assert.match(html, /<main\b[^>]*\bid=["']main-content["']/i);
+  }
+
+  const styles = readFileSync(join(root, 'styles.css'), 'utf8');
+  assert.match(styles, /:focus-visible\s*\{/);
+  assert.match(styles, /\.skip-link:focus\s*\{/);
+  assert.match(styles, /@media\s*\(max-width:/);
+});
+
 test('every practice page provides complete navigation and identifies itself', () => {
   const pages = ['first.html', 'sec.html', 'table.html', 'assegment.html'];
 
@@ -146,5 +160,26 @@ test('data tables provide captions and row and column headers', () => {
     assert.match(table, /<tbody>[\s\S]*<\/tbody>/i);
     assert.match(table, /<th\b[^>]*\bscope=["']col["']/i);
     assert.match(table, /<th\b[^>]*\bscope=["']row["']/i);
+  }
+});
+
+test('data tables use responsive labelled scroll regions without obsolete borders', () => {
+  for (const file of ['table.html', 'assegment.html']) {
+    const html = readHtml(file);
+    const tables = tagAttributes(html, 'table');
+    const regions = tagAttributes(html, 'div')
+      .filter((attributes) => /\btable-scroll\b/.test(attribute(attributes, 'class') ?? ''));
+
+    assert.ok(tables.length > 0);
+    assert.equal(regions.length, tables.length, `${file} should wrap each table in a scroll region`);
+    assert.doesNotMatch(html, /<table\b[^>]*\bborder=/i);
+    for (const attributes of tables) {
+      assert.match(attribute(attributes, 'class') ?? '', /\bdata-table\b/);
+    }
+    for (const attributes of regions) {
+      assert.equal(attribute(attributes, 'role'), 'region');
+      assert.ok(attribute(attributes, 'aria-label'));
+      assert.equal(attribute(attributes, 'tabindex'), '0');
+    }
   }
 });

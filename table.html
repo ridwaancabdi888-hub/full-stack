@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tables and Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
         <nav aria-label="Practice pages">
             <a href="first.html">Media and lists</a>
@@ -14,12 +16,13 @@
             <a href="sec.html">Page two</a>
         </nav>
     </header>
-    <main>
+    <main id="main-content">
         <h1>Student information</h1>
 
         <section aria-labelledby="student-ages-heading">
             <h2 id="student-ages-heading">Student ages</h2>
-            <table border="1">
+            <div class="table-scroll" role="region" aria-label="Student ages table" tabindex="0">
+            <table class="data-table">
                 <caption>Student names and ages</caption>
                 <thead>
                     <tr>
@@ -46,6 +49,7 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </section>
 
         <section aria-labelledby="registration-heading">
@@ -94,7 +98,8 @@
 
         <section aria-labelledby="contacts-heading">
             <h2 id="contacts-heading">Contact directory</h2>
-            <table border="1">
+            <div class="table-scroll" role="region" aria-label="Student contact directory" tabindex="0">
+            <table class="data-table">
                 <caption>Student contact details</caption>
                 <thead>
                     <tr>
@@ -119,6 +124,7 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </section>
     </main>
 </body>

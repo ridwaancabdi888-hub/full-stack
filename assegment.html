@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Assignment Form</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
         <nav aria-label="Practice pages">
             <a href="first.html">Media and lists</a>
@@ -15,10 +17,11 @@
             <a href="sec.html">Page two</a>
         </nav>
     </header>
-    <main>
+    <main id="main-content">
         <h1>Student Registration Practice</h1>
 
-        <table border="1">
+        <div class="table-scroll" role="region" aria-label="Student ages table" tabindex="0">
+        <table class="data-table">
             <caption>Student ages</caption>
             <thead>
                 <tr>
@@ -45,6 +48,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <h2>Registration form</h2>
 
