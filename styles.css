@@ -154,6 +154,13 @@ button {
     cursor: pointer;
 }
 
+.form-status {
+    min-height: 1.6em;
+    margin-block: 0.75rem 0;
+    color: #166534;
+    font-weight: 600;
+}
+
 @media (max-width: 35rem) {
     header,
     main {

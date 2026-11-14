@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tables and Registration Form</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="demo-form.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,7 +55,7 @@
 
         <section aria-labelledby="registration-heading">
             <h2 id="registration-heading">Registration form</h2>
-            <form action="#" method="post">
+            <form action="#" method="post" data-demo-form>
                 <fieldset>
                     <legend>Personal details</legend>
 
@@ -93,6 +94,7 @@
                 </fieldset>
 
                 <button type="submit">Register</button>
+                <p class="form-status" data-demo-form-status role="status" aria-live="polite"></p>
             </form>
         </section>
 

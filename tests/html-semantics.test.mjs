@@ -149,6 +149,19 @@ test('registration form exposes useful native validation and grouped choices', (
   assert.match(html, /<button\b[^>]*\btype=["']submit["'][^>]*>/i);
 });
 
+test('practice forms intercept submissions and announce local-only validation', () => {
+  for (const file of ['table.html', 'assegment.html']) {
+    const html = readHtml(file);
+
+    assert.match(html, /<script\b[^>]*\bsrc=["']demo-form\.js["'][^>]*\bdefer\b[^>]*><\/script>/i);
+    assert.match(html, /<form\b[^>]*\bdata-demo-form\b[^>]*>/i);
+    assert.match(
+      html,
+      /<p\b[^>]*\bdata-demo-form-status\b[^>]*\brole=["']status["'][^>]*\baria-live=["']polite["'][^>]*><\/p>/i,
+    );
+  }
+});
+
 test('data tables provide captions and row and column headers', () => {
   const html = readHtml('table.html');
   const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map((match) => match[1]);

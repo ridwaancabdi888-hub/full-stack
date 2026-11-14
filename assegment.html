@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Assignment Form</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="demo-form.js" defer></script>
 </head>
 
 <body>
@@ -52,7 +53,7 @@
 
         <h2>Registration form</h2>
 
-        <form>
+        <form data-demo-form>
             <fieldset>
                 <legend>Student details</legend>
 
@@ -84,6 +85,7 @@
                 <br><br>
 
                 <button type="submit">Register</button>
+                <p class="form-status" data-demo-form-status role="status" aria-live="polite"></p>
             </fieldset>
         </form>
     </main>
