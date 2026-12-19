@@ -12,6 +12,21 @@
     }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     const successMessage = 'Validation passed. This practice form does not send or store your information.';
+    const blankMessage = 'Please enter more than spaces.';
+
+    function requiredTextFields(form) {
+        return [...(form.elements || [])].filter((field) => field
+            && field.required
+            && typeof field.setCustomValidity === 'function'
+            && (field.type === 'text' || field.type === 'search' || field.tagName === 'TEXTAREA'));
+    }
+
+    function markBlankFields(form) {
+        for (const field of requiredTextFields(form)) {
+            const value = String(field.value ?? '');
+            field.setCustomValidity(value !== '' && value.trim() === '' ? blankMessage : '');
+        }
+    }
 
     function createDemoForm({ form, status }) {
         if (!form || !status) return null;
@@ -20,13 +35,19 @@
 
         function onSubmit(event) {
             event.preventDefault();
+            markBlankFields(form);
             if (!form.reportValidity()) return;
 
             hasResult = true;
             status.textContent = successMessage;
         }
 
-        function onInput() {
+        function onInput(event) {
+            const field = event && event.target;
+            if (field && typeof field.setCustomValidity === 'function') {
+                field.setCustomValidity('');
+            }
+
             if (!hasResult) return;
 
             hasResult = false;
@@ -55,5 +76,5 @@
             .filter(Boolean);
     }
 
-    return { createDemoForm, enhanceDemoForms };
+    return { blankMessage, createDemoForm, enhanceDemoForms };
 }));
